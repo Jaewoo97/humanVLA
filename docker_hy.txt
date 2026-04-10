@@ -1,0 +1,51 @@
+# docker rm -f lerobot_hrg 2>/dev/null || true
+# docker rmi human-robot-gym/user:v1
+# docker cache remove: docker builder prune -a -f
+
+./build_docker_hy.sh user
+./run_docker_hy.sh user none lerobot_hrg
+
+wandb login --relogin
+d3e0762a1719d0bd375295a25ced5eb5b45b0557
+
+
+# cd /mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/controllers/failsafe_controller/sara-shield
+# rm -rf .git/modules/*
+# git submodule init
+# git submodule update --recursive
+# pip install -r requirements.txt
+# pip install .
+
+# TEST
+cd /mnt/hoyong4/vla/human-robot-gym-yyh
+CUDA_VISIBLE_DEVICES=0 python human_robot_gym/demos/demo_reach_human_environment.py
+
+cd /mnt/hoyong4/vla/lerobot/src
+rm -rf /mnt/hoyong4/vla/lerobot/src/outputs/smolvlavideo_so100_trained/libero_b16_o1_test
+sh train.sh
+CUDA_VISIBLE_DEVICES=3 MUJOCO_EGL_DEVICE_ID=3 python lerobot/scripts/eval_LIBERO_video.py --policy_path=/mnt/hoyong4/vla/lerobot/src/outputs/smolvlavideo_so100_trained/libero_b32_o1/checkpoints/050000/pretrained_model --out_path=outputs_eval/smolvlavideo_so100_trained/libero_b32_o1_50k_nactionstep10_test --temporal_window=1 --temporal_stride=1
+CUDA_VISIBLE_DEVICES=3 MUJOCO_EGL_DEVICE_ID=3 python lerobot/scripts/eval_HRG_video.py --policy_path=/mnt/hoyong4/vla/lerobot/src/outputs/smolvlavideo_so100_trained/hrg_trainset_b16_o2s5/checkpoints/038000/pretrained_model --out_path=outputs_eval/smolvlavideo_so100_trained/hrg_b16_o2s5_eval --temporal_window=2 --temporal_stride=5 --num_episodes=10
+
+#### CHanged code 
+/mnt/hoyong4/vla/lerobot/src/lerobot/datasets/video_utils.py decode_video_frames_torchcodec() 수정
+/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/controllers/failsafe_controller/sara-shield/setup.py 수정
+
+/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/human.xml 내에 joint에 limited="true" 추가
+/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/utils/mjcf_utils.py
+
+# Docker 내 pip install 
+sudo -E /opt/conda/envs/hrgym/bin/pip install 
+
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "hpp-fcl>=2.4.4"
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "pin==3.4.0"
+
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "pin==2.6.12" "hpp-fcl==2.2.0" "cmeel-boost==1.80.0" "cmeel-urdfdom==3.0.*" "cmeel-urdfdom-headers==1.0.*" "cmeel-console-bridge==1.0.*"
+
+
+### THIS
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "cmeel-boost==1.87.0.1"
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "pin==2.7.0" "hpp-fcl==2.4.4" "cmeel-boost==1.83.0" "cmeel-urdfdom==3.1.1.1" "cmeel-urdfdom-headers==1.1.2" "eigenpy==3.5.1"
+###
+
+
+sudo -E /opt/conda/envs/hrgym/bin/pip install -U "pin==2.7.0" "hpp-fcl==2.4.4"

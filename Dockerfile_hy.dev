@@ -1,0 +1,218 @@
+# Pass MODE=user or =root for user or root mode
+ARG MODE=user
+ARG USER_UID=0
+ARG USER_GID=0
+FROM nvidia/cuda:12.2.2-runtime-ubuntu22.04 AS base
+
+ARG MODE
+ARG USER_UID
+ARG USER_GID
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+# ---- Ubuntu 22.04 + CUDA 권장 apt 패키지 ----
+RUN apt-get update -q && \
+    apt-get install -q -y --no-install-recommends \
+      tzdata ca-certificates gnupg2 dirmngr psmisc software-properties-common \
+      python3-pip python3-dev python3-tk python-is-python3 \
+      build-essential cmake pkg-config git wget curl nano unzip tar \
+      libosmesa6-dev libgl1-mesa-glx libglfw3 libglew-dev libegl1 \
+      libopenmpi-dev swig libgtest-dev libgmock-dev patchelf liboctomap-dev \
+      python3-sphinx sudo \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+ENV PATH=/opt/conda/bin:$PATH
+ENV NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-all}
+ENV NVIDIA_DRIVER_CAPABILITIES=${NVIDIA_DRIVER_CAPABILITIES:+$NVIDIA_DRIVER_CAPABILITIES,}graphics
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
+# ---- Miniconda ----
+ARG CONDA_VERSION=py39_4.11.0
+RUN set -x && \
+    UNAME_M="$(uname -m)" && \
+    if [ "${UNAME_M}" = "x86_64" ]; then \
+        MINICONDA_URL="https://repo.anaconda.com/miniconda/Miniconda3-${CONDA_VERSION}-Linux-x86_64.sh"; \
+        SHA256SUM="4ee9c3aa53329cd7a63b49877c0babb49b19b7e5af29807b793a76bdb1d362b4"; \
+    elif [ "${UNAME_M}" = "s390x" ]; then \
+        MINICONDA_URL="https://repo.anaconda.com/miniconda/Miniconda3-${CONDA_VERSION}-Linux-s390x.sh"; \
+        SHA256SUM="e5e5e89cdcef9332fe632cd25d318cf71f681eef029a24495c713b18e66a8018"; \
+    elif [ "${UNAME_M}" = "aarch64" ]; then \
+        MINICONDA_URL="https://repo.anaconda.com/miniconda/Miniconda3-${CONDA_VERSION}-Linux-aarch64.sh"; \
+        SHA256SUM="00c7127a8a8d3f4b9c2ab3391c661239d5b9a88eafe895fd0f3f2a8d9c0f4556"; \
+    elif [ "${UNAME_M}" = "ppc64le" ]; then \
+        MINICONDA_URL="https://repo.anaconda.com/miniconda/Miniconda3-${CONDA_VERSION}-Linux-ppc64le.sh"; \
+        SHA256SUM="8ee1f8d17ef7c8cb08a85f7d858b1cb55866c06fcf7545b98c3b82e4d0277e66"; \
+    fi && \
+    wget "${MINICONDA_URL}" -O miniconda.sh -q && \
+    echo "${SHA256SUM} miniconda.sh" > shasum && \
+    if [ "${CONDA_VERSION}" != "latest" ]; then sha256sum --check --status shasum; fi && \
+    mkdir -p /opt && sh miniconda.sh -b -p /opt/conda && \
+    rm miniconda.sh shasum && \
+    ln -s /opt/conda/etc/profile.d/conda.sh /etc/profile.d/conda.sh && \
+    echo ". /opt/conda/etc/profile.d/conda.sh" >> ~/.bashrc && \
+    find /opt/conda/ -follow -type f -name '*.a' -delete && \
+    find /opt/conda/ -follow -type f -name '*.js.map' -delete && \
+    /opt/conda/bin/conda clean -afy
+
+# ---------------- HRG env 생성 ----------------
+COPY environment_hy.yml .
+RUN conda env create -f environment_hy.yml
+
+ENV PATH=/opt/conda/envs/hrgym/bin:/opt/conda/bin:$PATH
+
+SHELL ["/bin/bash", "-lc"]
+
+# ---- hrgym 환경 기본 툴 ----
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && \
+    conda activate hrgym && \
+    conda install -y -c conda-forge python=3.10 ffmpeg=7.1.1 'cmake<3.30' termcolor"
+
+# === PyTorch 2.5.1 (cu121) ===
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu121 \
+      torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1"
+
+# LeRobot (+SmolVLA) & 기본 유틸
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir \
+      'draccus==0.10.0' 'termcolor>=2.4,<4' \
+      'gymnasium>=0.29.1,<1.0.0' 'einops>=0.8.0' \
+      'av>=14.2.0' 'datasets==2.19.0' \
+      'deepdiff>=7,<9' 'diffusers>=0.27.2' \
+      'flask>=3,<4' 'huggingface-hub[cli,hf-transfer]>=0.34.2' \
+      'jsonlines>=4.0.0' 'opencv-python-headless>=4.9.0' \
+      'pynput>=1.7.7' 'pyserial>=3.5' \
+      'rerun-sdk>=0.21,<0.23' \
+      'wandb>=0.16.6'"
+
+# LeRobot 소스코드 설치 (SmolVLA 포함)
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    git clone https://github.com/huggingface/lerobot.git /opt/vla/lerobot && \
+    cd /opt/vla/lerobot && \
+    pip install -e . && pip install -e '.[smolvla]' && pip install 'lerobot[all]'"
+
+# LIBERO 의존성
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && \
+    conda activate hrgym && \
+    pip install --no-cache-dir \
+      hydra-core==1.3.2 easydict==1.9 thop==0.1.1-2209072238 \
+      bddl==1.0.1 future==0.18.2"
+
+# Pinocchio + motion stack (ensures libboost python 1.87 is available)
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir --upgrade \
+      'cmeel-boost==1.83.0' \
+      'cmeel-urdfdom==3.1.1.1' \
+      'cmeel-urdfdom-headers==1.1.2' \
+      'cmeel-assimp==5.4.3.1' \
+      'cmeel-qhull==8.0.2.1' \
+      'eigenpy==3.5.1' \
+      'pin==2.7.0' \
+      'hpp-fcl==2.3.7' \
+      'bvh==0.3' \
+      'pybullet>=3.2.1' \
+      'numpy==1.26.4'"
+
+ENV LD_LIBRARY_PATH=/opt/conda/envs/hrgym/lib/python3.10/site-packages/cmeel.prefix/lib:${LD_LIBRARY_PATH}
+
+# --- hppfcl: pybind11 manylinux wheel 사용 (Boost 의존성 없음) ---
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir --only-binary=:all: 'hpp-fcl==2.3.7'"
+
+# --- mujoco-py 빌드 호환 패키지 핀 ---
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir 'Cython==0.29.36' 'numpy<2' 'setuptools<70' 'wheel<0.43' 'glfw>=1.4.0'"
+
+# MuJoCo 2.1.0 (for mujoco-py)
+RUN mkdir -p /home/.mujoco && cd /home/.mujoco && \
+    curl -L -o mujoco210.tar.gz https://mujoco.org/download/mujoco210-linux-x86_64.tar.gz && \
+    tar -xzf mujoco210.tar.gz && rm -f mujoco210.tar.gz
+
+ENV MUJOCO_PY_MUJOCO_PATH=/home/.mujoco/mujoco210
+ENV LD_LIBRARY_PATH=/opt/conda/envs/hrgym/lib:/home/.mujoco/mujoco210/bin:/usr/lib/nvidia:${LD_LIBRARY_PATH}
+ENV MUJOCO_GL=egl
+
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install 'mujoco-py==2.1.2.14'"
+
+# --- TorchCodec 설치: 0.1.1+cu121  ←★ 여기만 정확히 고정
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu121 \
+      'torchcodec==0.1.1+cu121'"
+
+# 안전핀 (핵심 스택 재고정)
+RUN /bin/bash -lc "source /opt/conda/etc/profile.d/conda.sh && conda activate hrgym && \
+    pip install --no-cache-dir 'protobuf==6.31.1' 'wandb>=0.16.6' 'datasets==2.19.0' && \
+    pip install --no-cache-dir 'torchcodec==0.1.1+cu121' && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu121 \
+      --force-reinstall torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1"
+
+# Clean up
+RUN apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/*
+
+# Entrypoint resources
+COPY --chown=${USER_UID}:${USER_GID} ./ /tmp/human-robot-gym/
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/bin/bash"]
+
+# ---------------- Root branch ----------------
+FROM base AS branch-root
+COPY .bashrc_docker ~/.bashrc
+RUN echo ". /opt/conda/etc/profile.d/conda.sh" >> ~/.bashrc && \
+    echo "conda activate hrgym" >> ~/.bashrc && \
+    echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:/home/.mujoco/mujoco210/bin:/usr/lib/nvidia" >> ~/.bashrc && \
+    echo "export PYTHONPATH=/mnt/hoyong4/vla/lerobot/src:\$PYTHONPATH" >> ~/.bashrc
+
+# Eigen 3.4
+RUN curl -LJO https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.bz2 && \
+    tar -xjf eigen-3.4.0.tar.bz2 && rm eigen-3.4.0.tar.bz2 && \
+    echo export CMAKE_PREFIX_PATH="\$CMAKE_PREFIX_PATH:/usr/local/include/eigen3" >> ~/.bashrc && \
+    echo export EIGEN3_INCLUDE_DIR="/usr/local/include/eigen3" >> ~/.bashrc
+WORKDIR /eigen-3.4.0
+RUN mkdir build && cd build && cmake .. && make install
+WORKDIR /
+
+# ---------------- User branch ----------------
+FROM base AS branch-user
+ARG USERNAME=user
+ARG USER_UID=1000
+ARG USER_GID=$USER_UID
+RUN groupadd --gid $USER_GID $USERNAME \
+    && useradd -s /bin/bash --uid $USER_UID --gid $USER_GID -m $USERNAME \
+    && echo "$USERNAME:$USERNAME" | chpasswd \
+    && usermod -aG sudo $USERNAME \
+    && mkdir -p /etc/sudoers.d \
+    && echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME \
+    && chmod 0440 /etc/sudoers.d/$USERNAME \
+    && mkdir -p /usr/local/share/pip-global \
+    && chown ${USERNAME}:root /usr/local/share/pip-global
+
+COPY .bashrc_docker /home/$USERNAME/.bashrc
+RUN echo ". /opt/conda/etc/profile.d/conda.sh" >> /home/$USERNAME/.bashrc && \
+    echo "conda activate hrgym" >> /home/$USERNAME/.bashrc && \
+    echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:/home/.mujoco/mujoco210/bin:/usr/lib/nvidia" >> /home/$USERNAME/.bashrc && \
+    echo "export PYTHONPATH=/mnt/hoyong4/vla/lerobot/src:\$PYTHONPATH" >> /home/$USERNAME/.bashrc
+
+WORKDIR /home/$USERNAME
+RUN curl -LJO https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.bz2 && \
+    tar -xjf eigen-3.4.0.tar.bz2 && rm eigen-3.4.0.tar.bz2
+WORKDIR /home/$USERNAME/eigen-3.4.0
+RUN mkdir build && cd build && cmake .. && make install
+WORKDIR /home/$USERNAME
+
+# --- mujoco_py 권한 보정 (generated 삭제 X)
+RUN /bin/bash -lc "\
+  SITEPKG=/opt/conda/envs/hrgym/lib/python3.10/site-packages && \
+  if [ -d \"\$SITEPKG/mujoco_py\" ]; then \
+    chown -R ${USERNAME}:${USER_GID} \"\$SITEPKG/mujoco_py\" ; \
+  fi"
+
+# 컨테이너 기본 사용자 전환 (user 모드에서만)
+USER $USERNAME
+
+# ---------------- Final ----------------
+FROM branch-${MODE} AS final
+RUN echo "Image build complete for MODE=${MODE}"

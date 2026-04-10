@@ -1,0 +1,33 @@
+conda create -y -n lerobot python=3.10
+conda activate lerobot
+conda install ffmpeg -c conda-forge (8.0.0 installed)
+git clone https://github.com/huggingface/lerobot.git
+cd lerobot
+pip install -e .
+conda install matplotlib
+pip install lerobot
+pip install 'lerobot[all]'
+pip install -e ".[smolvla]"
+conda install ffmpeg=7.1.1 -c conda-forge
+
+LIBERO 
+pip install hydra-core==1.2.0
+# pip install numpy==1.22.4 
+# pip install wandb==0.13.1 
+pip install easydict==1.9 
+# pip install transformers==4.21.1
+# pip install opencv-python==4.6.0.66 
+
+conda install -c conda-forge "cmake<3.30"
+pip install --no-cache-dir robomimic==0.2.0 (-> error)
+
+# pip install einops==0.4.1
+pip install thop==0.1.1-2209072238
+pip install robosuite==1.4.0
+pip install bddl==1.0.1
+pip install future==0.18.2 
+# pip install matplotlib==3.5.3 
+# pip install cloudpickle==2.1.0
+pip install gym==0.25.2
+
+pip install -e .

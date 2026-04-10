@@ -1,0 +1,8 @@
+# Example of finetuning the smolvla pretrained model (smolvla_base):
+cvd 0 python src/lerobot/scripts/train.py --policy.path=lerobot/smolvla_base --dataset.repo_id=lerobot/svla_so101_pickplace --batch_size=64 --steps=20000 --output_dir=outputs/train/my_smolvla --job_name=my_smolvla_training --policy.device=cuda --wandb.enable=true --policy.push_to_hub=false
+
+# Example of finetuning the smolvla neural network with pretrained VLM and action expert intialized from scratch:
+cvd 0 python src/lerobot/scripts/train.py --dataset.repo_id=lerobot/svla_so101_pickplace --batch_size=64 --steps=200000 --output_dir=outputs/train/smolvla_scratch --job_name=smolvla_train_from_scratch --policy.device=cuda --policy.type=smolvla --wandb.enable=true --policy.push_to_hub=false --eval_freq=10000
+
+# Finetune SmolVLA on your data
+cvd 0 lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=${HF_USER}/mydataset --batch_size=64 --steps=20000 --output_dir=outputs/train/smolvla_custom_data --job_name=smolvla_train_custom_data --policy.device=cuda --wandb.enable=true --policy.push_to_hub=false

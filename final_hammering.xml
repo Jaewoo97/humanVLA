@@ -1,0 +1,450 @@
+<mujoco model="base">
+  <compiler angle="radian" meshdir="meshes/" autolimits="true"/>
+  <option impratio="20" density="1.2" viscosity="2e-05" cone="elliptic"/>
+  <size njmax="5000" nconmax="5000"/>
+  <visual>
+    <map znear="0.001"/>
+  </visual>
+  <statistic meansize="0.51341" extent="3.04525" center="0 0 0.522625"/>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.9 0.9 1" rgb2="0.2 0.3 0.4" width="256" height="1536"/>
+    <texture type="2d" name="texplane" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/arenas/../textures/ceramic.png"/>
+    <texture type="cube" name="tex-ceramic" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/arenas/../textures/metal.png"/>
+    <texture type="cube" name="tex-steel-brushed" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/arenas/../textures/steel-brushed.png"/>
+    <texture type="2d" name="tex-cream-plaster" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/arenas/../textures/cream-plaster.png"/>
+    <texture type="cube" name="textable" builtin="flat" rgb1="0.5 0.5 0.5" width="512" height="3072"/>
+    <texture type="cube" name="Human_tex-skin" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/../textures/skin.png"/>
+    <texture type="cube" name="Human_tex-jeans" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/../textures/jeans.png"/>
+    <texture type="cube" name="Human_tex-red-shirt" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/../textures/green-shirt.png"/>
+    <texture type="cube" name="hammer_metal" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/textures/steel-scratched.png"/>
+    <texture type="cube" name="hammer_wood" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/textures/light-wood.png"/>
+    <material name="floorplane" texture="texplane" texuniform="true" texrepeat="2 2" specular="0" shininess="0"/>
+    <material name="table_ceramic" texture="tex-ceramic" specular="0.2" shininess="0"/>
+    <material name="table_legs_metal" texture="tex-steel-brushed" shininess="0.8" reflectance="0.8"/>
+    <material name="walls_mat" texture="tex-cream-plaster" texuniform="true" texrepeat="3 3" specular="0.1" shininess="0.1"/>
+    <material name="table_mat" texture="textable"/>
+    <material name="gripper0_Material_001.001" shininess="0.25" rgba="0.64 0 0 1"/>
+    <material name="gripper0_Material_002" shininess="0.25" rgba="0.64 0.64 0.64 1"/>
+    <material name="gripper0_finger_mat" shininess="0.25" rgba="0 0 0 1"/>
+    <material name="gripper0_Material_001" shininess="0.25" rgba="0.001651 0.001651 0.001651 1"/>
+    <material name="Human_skin" texture="Human_tex-skin" specular="0.2" shininess="0"/>
+    <material name="Human_jeans" texture="Human_tex-jeans" specular="0.2" shininess="0"/>
+    <material name="Human_red-shirt" texture="Human_tex-red-shirt" specular="0.2" shininess="0"/>
+    <material name="hammer_metal_mat" texture="hammer_metal" texrepeat="3 3" specular="0.4" shininess="0.1"/>
+    <material name="hammer_wood_mat" texture="hammer_wood" texrepeat="3 3" specular="0.4" shininess="0.1"/>
+    <mesh name="robot0_link0" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_base_link.stl"/>
+    <mesh name="robot0_link1" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_1_link_small.stl"/>
+    <mesh name="robot0_link2" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_2_link.stl"/>
+    <mesh name="robot0_link3" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_3_link_small.stl"/>
+    <mesh name="robot0_link4" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_4_link.stl"/>
+    <mesh name="robot0_link5" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_5_link_small.stl"/>
+    <mesh name="robot0_link6" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/robots/schunk/meshes/arm_6_link.stl"/>
+    <mesh name="mount0_pedestal" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/mounts/meshes/rethink_mount/pedestal.stl"/>
+    <mesh name="gripper0_standard_narrow" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/rethink_gripper/standard_narrow.stl"/>
+    <mesh name="gripper0_half_round_tip" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/rethink_gripper/half_round_tip.stl"/>
+    <mesh name="gripper0_electric_gripper_base_0" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/grippers/obj_meshes/rethink_gripper/electric_gripper_base/electric_gripper_base_0.obj"/>
+    <mesh name="gripper0_electric_gripper_base_1" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/grippers/obj_meshes/rethink_gripper/electric_gripper_base/electric_gripper_base_1.obj"/>
+    <mesh name="gripper0_connector_plate" file="/opt/conda/envs/hrgym/lib/python3.10/site-packages/robosuite/models/assets/grippers/obj_meshes/rethink_gripper/connector_plate/connector_plate.obj"/>
+    <mesh name="Human_Pelvis" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Pelvis.stl"/>
+    <mesh name="Human_L_Hip" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Hip.stl"/>
+    <mesh name="Human_R_Hip" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Hip.stl"/>
+    <mesh name="Human_Torso" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Torso.stl"/>
+    <mesh name="Human_L_Knee" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Knee.stl"/>
+    <mesh name="Human_R_Knee" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Knee.stl"/>
+    <mesh name="Human_Spine" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Spine.stl"/>
+    <mesh name="Human_L_Ankle" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Ankle.stl"/>
+    <mesh name="Human_R_Ankle" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Ankle.stl"/>
+    <mesh name="Human_Chest" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Chest.stl"/>
+    <mesh name="Human_L_Toe" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Toe.stl"/>
+    <mesh name="Human_R_Toe" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Toe.stl"/>
+    <mesh name="Human_Neck" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Neck.stl"/>
+    <mesh name="Human_L_Thorax" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Thorax.stl"/>
+    <mesh name="Human_R_Thorax" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Thorax.stl"/>
+    <mesh name="Human_Head" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/Head.stl"/>
+    <mesh name="Human_L_Shoulder" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Shoulder.stl"/>
+    <mesh name="Human_R_Shoulder" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Shoulder.stl"/>
+    <mesh name="Human_L_Elbow" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Elbow.stl"/>
+    <mesh name="Human_R_Elbow" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Elbow.stl"/>
+    <mesh name="Human_L_Wrist" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Wrist.stl"/>
+    <mesh name="Human_R_Wrist" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Wrist.stl"/>
+    <mesh name="Human_L_Hand" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/L_Hand.stl"/>
+    <mesh name="Human_R_Hand" file="/mnt/hoyong4/vla/human-robot-gym-yyh/human_robot_gym/models/assets/human/meshes/R_Hand.stl"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" size="10 10 0.125" type="plane" material="floorplane"/>
+    <camera name="frontview" pos="3 1 3" quat="0.640856 0.298836 0.298836 0.640856"/>
+    <camera name="birdview" pos="-0.2 0 3" quat="0.707107 0 0 0.707107"/>
+    <camera name="agentview" pos="0 -1.5 1.5" quat="-0.0705929 0.0705929 0.703574 0.703574"/>
+    <camera name="sideview" pos="-0.0565177 1.27612 1.48796" quat="0.00990507 0.00687796 0.591223 0.806418"/>
+    <light name="light1" pos="1 1 4" dir="0 -0.14834 -0.988936" castshadow="false" diffuse="0.8 0.8 0.8"/>
+    <light name="light2" pos="-3 -3 4" dir="0 -0.14834 -0.988936" castshadow="false" diffuse="0.8 0.8 0.8"/>
+    <body name="table" pos="0 0 0.795">
+      <geom name="table_collision" size="0.75 1 0.025" type="box" rgba="0.5 0.5 0 1"/>
+      <geom name="table_visual" size="0.75 1 0.025" type="box" contype="0" conaffinity="0" group="1" material="table_ceramic"/>
+      <geom name="table_leg1_visual" size="0.025 0.3975" pos="0.65 0.9 -0.3975" type="cylinder" contype="0" conaffinity="0" group="1" material="table_legs_metal"/>
+      <geom name="table_leg2_visual" size="0.025 0.3975" pos="-0.65 0.9 -0.3975" type="cylinder" contype="0" conaffinity="0" group="1" material="table_legs_metal"/>
+      <geom name="table_leg3_visual" size="0.025 0.3975" pos="-0.65 -0.9 -0.3975" type="cylinder" contype="0" conaffinity="0" group="1" material="table_legs_metal"/>
+      <geom name="table_leg4_visual" size="0.025 0.3975" pos="0.65 -0.9 -0.3975" type="cylinder" contype="0" conaffinity="0" group="1" material="table_legs_metal"/>
+      <site name="table_top" pos="0 0 0.025" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="robot0_base" pos="0 0 0.912">
+      <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+      <camera name="robot0_robotview" pos="1 0 0.4" quat="0.653098 0.271041 0.271041 0.653098"/>
+      <body name="robot0_link0">
+        <inertial pos="0 0 0" mass="4" diaginertia="0.4 0.4 0.4"/>
+        <geom name="robot0_link0_visual" pos="0 0 0.052" quat="0 0 1 0" type="mesh" contype="0" conaffinity="0" group="1" mesh="robot0_link0"/>
+        <geom name="robot0_link0_collision" pos="0 0 0.052" quat="0 0 1 0" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link0"/>
+        <body name="robot0_link1" pos="0 0 0.154" quat="0 0 0 1">
+          <inertial pos="0 0 0" mass="0.29364" diaginertia="0.01 0.01 0.01"/>
+          <joint name="robot0_joint1" pos="0 0 0" axis="0 0 1" range="-2.947 2.947" armature="5" damping="0.0001" frictionloss="0.0001"/>
+          <geom name="robot0_link_1_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0.8 1" mesh="robot0_link1"/>
+          <geom name="robot0_link_1_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link1"/>
+          <body name="robot0_link2" pos="0 -0.0005 0" quat="0.707105 0.707108 0 0">
+            <inertial pos="0 0 0" mass="1.68311" diaginertia="0.03 0.03 0.03"/>
+            <joint name="robot0_joint2" pos="0 0 0" axis="0 0 1" range="-2.947 2.947" armature="2.5" damping="0.0001" frictionloss="0.0001"/>
+            <geom name="robot0_link_2_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" mesh="robot0_link2"/>
+            <geom name="robot0_link_2_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link2"/>
+            <body name="robot0_link3" pos="0 0.35 0" quat="1.32679e-06 0 1 0">
+              <inertial pos="0 0 0" mass="2.1" diaginertia="0.03 0.03 0.03"/>
+              <joint name="robot0_joint3" pos="0 0 0" axis="0 0 1" range="-2.694 2.694" armature="1.66667" damping="0.0001" frictionloss="0.0001"/>
+              <geom name="robot0_link_3_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0.8 1" mesh="robot0_link3"/>
+              <geom name="robot0_link_3_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link3"/>
+              <body name="robot0_link4" quat="9.38184e-07 -9.38187e-07 0.707105 0.707108">
+                <inertial pos="0 0 0" mass="1.68311" diaginertia="0.03 0.03 0.03"/>
+                <joint name="robot0_joint4" pos="0 0 0" axis="0 0 1" range="-2.947 2.947" armature="1.25" damping="0.0001" frictionloss="0.0001"/>
+                <geom name="robot0_link_4_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" mesh="robot0_link4"/>
+                <geom name="robot0_link_4_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link4"/>
+                <body name="robot0_link5" pos="0 0.005263 0.305" quat="9.38184e-07 9.38187e-07 0.707108 0.707105">
+                  <inertial pos="0 0 0" mass="0.807" diaginertia="0.03 0.03 0.03"/>
+                  <joint name="robot0_joint5" pos="0 0 0" axis="0 0 1" range="-1.9 1.9" armature="1" damping="0.0001" frictionloss="0.0001"/>
+                  <geom name="robot0_link_5_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0.8 1" mesh="robot0_link5"/>
+                  <geom name="robot0_link_5_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link5"/>
+                  <body name="robot0_link6" quat="0.707105 -0.707108 0 0">
+                    <inertial pos="0 0 0" mass="0.819" diaginertia="0.01 0.01 0.01"/>
+                    <joint name="robot0_joint6" pos="0 0 0" axis="0 0 1" range="-2.947 2.947" armature="0.833333" damping="0.0001" frictionloss="0.0001"/>
+                    <geom name="robot0_link_6_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" mesh="robot0_link6"/>
+                    <geom name="robot0_link_6_collision" type="mesh" rgba="0 0.5 0 1" mesh="robot0_link6"/>
+                    <body name="robot0_right_hand" pos="0 0 0.08" quat="0.923785 0 0 -0.382911">
+                      <inertial pos="0 0 0" mass="0.5" diaginertia="0.05 0.05 0.05"/>
+                      <camera name="robot0_eye_in_hand" pos="0.05 0 0" quat="0 0.707107 0.707107 0" fovy="75"/>
+                      <body name="gripper0_gripper_base">
+                        <inertial pos="0 0 0" quat="-0.5 0.5 0.5 0.5" mass="0.3" diaginertia="3e-08 2e-08 2e-08"/>
+                        <geom name="gripper0_g0_vis" pos="0 0 0.0018" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_Material_001" mesh="gripper0_connector_plate"/>
+                        <geom name="gripper0_g1_vis" pos="0 0 0.0194" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_Material_002" mesh="gripper0_electric_gripper_base_0"/>
+                        <geom name="gripper0_g2_vis" pos="0 0 0.0194" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_Material_001.001" mesh="gripper0_electric_gripper_base_1"/>
+                        <geom name="gripper0_gripper_base_col" size="0.029 0.05" pos="0.004 0 0.04" quat="0 0 0.707107 0.707107" type="cylinder" rgba="0 0 0.5 1"/>
+                        <site name="gripper0_ft_frame" pos="0 0 0" size="0.01" group="1" rgba="1 0 0 1"/>
+                        <body name="gripper0_eef" pos="0 0 0.109" quat="0.707107 0 0 -0.707107">
+                          <site name="gripper0_grip_site" pos="0 0 0" size="0.01" group="1" rgba="1 0 0 0.5"/>
+                          <site name="gripper0_ee_x" pos="0.1 0 0" quat="0.707105 0 0.707108 0" size="0.005 0.1" group="1" type="cylinder" rgba="1 0 0 0"/>
+                          <site name="gripper0_ee_y" pos="0 0.1 0" quat="0.707105 0.707108 0 0" size="0.005 0.1" group="1" type="cylinder" rgba="0 1 0 0"/>
+                          <site name="gripper0_ee_z" pos="0 0 0.1" size="0.005 0.1" group="1" type="cylinder" rgba="0 0 1 0"/>
+                          <site name="gripper0_grip_site_cylinder" pos="0 0 0" size="0.005 10" group="1" type="cylinder" rgba="0 1 0 0.3"/>
+                        </body>
+                        <body name="gripper0_l_finger" pos="0 0.01 0.0444">
+                          <inertial pos="0 0 0" quat="0 0 0 -1" mass="0.02" diaginertia="0.01 0.01 0.01"/>
+                          <joint name="gripper0_l_finger_joint" pos="0 0 0" axis="0 1 0" type="slide" range="-0.0115 0.020833" armature="1" damping="100" frictionloss="1"/>
+                          <geom name="gripper0_l_finger" quat="0 0 0 -1" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_finger_mat" mesh="gripper0_standard_narrow"/>
+                          <geom name="gripper0_l_finger_g0" size="0.005 0.00675 0.0375" pos="0 0.01725 0.04" quat="0 0 0 -1" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          <geom name="gripper0_l_finger_g1" size="0.005 0.025 0.0085" pos="-0.005 -0.003 0.0083" quat="0 0 0 -1" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          <body name="gripper0_l_finger_tip" pos="0 0.01725 0.075">
+                            <inertial pos="0 0 0" quat="0 0 0 1" mass="0.01" diaginertia="0.01 0.01 0.01"/>
+                            <geom name="gripper0_l_fingertip_g0_vis" quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_finger_mat" mesh="gripper0_half_round_tip"/>
+                            <geom name="gripper0_l_fingertip_g0" size="0.004 0.004 0.0185" pos="0 -0.0045 -0.015" quat="0 0 0 -1" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                            <geom name="gripper0_l_fingerpad_g0" size="0.0035 0.004 0.0165" pos="0 -0.0047 -0.017" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          </body>
+                        </body>
+                        <body name="gripper0_r_finger" pos="0 -0.01 0.0444">
+                          <inertial pos="0 0 0" mass="0.02" diaginertia="0.01 0.01 0.01"/>
+                          <joint name="gripper0_r_finger_joint" pos="0 0 0" axis="0 1 0" type="slide" range="-0.020833 0.0115" armature="1" damping="100" frictionloss="1"/>
+                          <geom name="gripper0_r_finger" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_finger_mat" mesh="gripper0_standard_narrow"/>
+                          <geom name="gripper0_r_finger_g0" size="0.005 0.00675 0.0375" pos="0 -0.01725 0.04" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          <geom name="gripper0_r_finger_g1" size="0.005 0.025 0.0085" pos="0.005 0.003 0.0083" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          <body name="gripper0_r_finger_tip" pos="0 -0.01725 0.075">
+                            <inertial pos="0 0 0" mass="0.01" diaginertia="0.01 0.01 0.01"/>
+                            <geom name="gripper0_r_fingertip_g0_vis" type="mesh" contype="0" conaffinity="0" group="1" material="gripper0_finger_mat" mesh="gripper0_half_round_tip"/>
+                            <geom name="gripper0_r_fingertip_g0" size="0.004 0.004 0.0185" pos="0 0.0045 -0.015" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                            <geom name="gripper0_r_fingerpad_g0" size="0.0035 0.004 0.0165" pos="0 0.0047 -0.017" type="box" contype="0" friction="0 0 0" rgba="0 0 0.5 1"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="mount0_base" pos="0 0 0.01">
+        <body name="mount0_controller_box">
+          <inertial pos="-0.325 0 -0.38" mass="46.64" diaginertia="1.71363 1.27988 0.809981"/>
+          <geom name="mount0_controller_box_col" size="0.11 0.2 0.265" pos="-0.325 0 -0.38" type="box" rgba="0.5 0.5 0 1"/>
+        </body>
+        <body name="mount0_pedestal_feet">
+          <inertial pos="-0.1225 0 -0.758" mass="167.09" diaginertia="8.16095 9.59375 15.0785"/>
+          <geom name="mount0_pedestal_feet_col" size="0.385 0.35 0.155" pos="-0.1225 0 -0.758" type="box" rgba="0.5 0.5 0 1"/>
+        </body>
+        <body name="mount0_torso">
+          <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-08 1e-08 1e-08"/>
+          <geom name="mount0_torso_vis" size="0.05 0.05 0.05" pos="0 0 -0.05" type="box" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1"/>
+        </body>
+        <body name="mount0_pedestal">
+          <inertial pos="0 0 0" quat="0.659267 -0.259505 -0.260945 0.655692" mass="60.864" diaginertia="6.0869 5.81635 4.20915"/>
+          <geom name="mount0_pedestal_vis" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" mesh="mount0_pedestal"/>
+          <geom name="mount0_pedestal_col" size="0.18 0.31" pos="-0.02 0 -0.29" type="cylinder" rgba="0.5 0.5 0 1"/>
+        </body>
+      </body>
+    </body>
+    <body name="Human_main" mocap="true">
+      <site name="Human_default_site" pos="0 0 0" size="0.002" rgba="1 0 0 0"/>
+      <body name="Human_Pelvis">
+        <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+        <geom name="Human_Pelvis_collsion" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Pelvis"/>
+        <geom name="Human_Pelvis_collsion_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_Pelvis"/>
+        <site name="Human_Pelvis" pos="0 0 0" size="0.1" group="1" rgba="1 0 0 0.5"/>
+        <body name="Human_L_Hip">
+          <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+          <joint name="Human_L_Hip_z" pos="0.0677 -0.3147 0.0214" axis="0 0 1" range="-360 360"/>
+          <joint name="Human_L_Hip_y" pos="0.0677 -0.3147 0.0214" axis="0 1 0" range="-360 360"/>
+          <joint name="Human_L_Hip_x" pos="0.0677 -0.3147 0.0214" axis="1 0 0" range="-360 360"/>
+          <geom name="Human_L_Hip_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Hip"/>
+          <geom name="Human_L_Hip_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_jeans" mesh="Human_L_Hip"/>
+          <site name="Human_L_Hip" pos="0.0677 -0.3147 0.0214" size="0.1" group="1" rgba="1 0 0 0.5"/>
+          <body name="Human_L_Knee">
+            <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+            <joint name="Human_L_Knee_z" pos="0.102 -0.6899 0.0169" axis="0 0 1" range="-360 360"/>
+            <joint name="Human_L_Knee_y" pos="0.102 -0.6899 0.0169" axis="0 1 0" range="-360 360"/>
+            <joint name="Human_L_Knee_x" pos="0.102 -0.6899 0.0169" axis="1 0 0" range="-360 360"/>
+            <geom name="Human_L_Knee_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Knee"/>
+            <geom name="Human_L_Knee_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_jeans" mesh="Human_L_Knee"/>
+            <site name="Human_L_Knee" pos="0.102 -0.6899 0.0169" size="0.1" group="1" rgba="1 0 0 0.5"/>
+            <body name="Human_L_Ankle">
+              <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+              <joint name="Human_L_Ankle_z" pos="0.0884 -1.0879 -0.0268" axis="0 0 1" range="-360 360"/>
+              <joint name="Human_L_Ankle_y" pos="0.0884 -1.0879 -0.0268" axis="0 1 0" range="-360 360"/>
+              <joint name="Human_L_Ankle_x" pos="0.0884 -1.0879 -0.0268" axis="1 0 0" range="-360 360"/>
+              <geom name="Human_L_Ankle_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Ankle"/>
+              <geom name="Human_L_Ankle_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_L_Ankle"/>
+              <site name="Human_L_Ankle" pos="0.0884 -1.0879 -0.0268" size="0.1" group="1" rgba="1 0 0 0.5"/>
+              <body name="Human_L_Toe">
+                <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                <joint name="Human_L_Toe_z" pos="0.1148 -1.1437 0.0925" axis="0 0 1" range="-360 360"/>
+                <joint name="Human_L_Toe_y" pos="0.1148 -1.1437 0.0925" axis="0 1 0" range="-360 360"/>
+                <joint name="Human_L_Toe_x" pos="0.1148 -1.1437 0.0925" axis="1 0 0" range="-360 360"/>
+                <geom name="Human_L_Toe_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Toe"/>
+                <geom name="Human_L_Toe_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_L_Toe"/>
+                <site name="Human_L_Toe" pos="0.1148 -1.1437 0.0925" size="0.1" group="1" rgba="1 0 0 0.5"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="Human_R_Hip">
+          <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+          <joint name="Human_R_Hip_z" pos="-0.0695 -0.3139 0.0239" axis="0 0 1" range="-360 360"/>
+          <joint name="Human_R_Hip_y" pos="-0.0695 -0.3139 0.0239" axis="0 1 0" range="-360 360"/>
+          <joint name="Human_R_Hip_x" pos="-0.0695 -0.3139 0.0239" axis="1 0 0" range="-360 360"/>
+          <geom name="Human_R_Hip_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Hip"/>
+          <geom name="Human_R_Hip_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_jeans" mesh="Human_R_Hip"/>
+          <site name="Human_R_Hip" pos="-0.0695 -0.3139 0.0239" size="0.1" group="1" rgba="1 0 0 0.5"/>
+          <body name="Human_R_Knee">
+            <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+            <joint name="Human_R_Knee_z" pos="-0.1078 -0.6964 0.015" axis="0 0 1" range="-360 360"/>
+            <joint name="Human_R_Knee_y" pos="-0.1078 -0.6964 0.015" axis="0 1 0" range="-360 360"/>
+            <joint name="Human_R_Knee_x" pos="-0.1078 -0.6964 0.015" axis="1 0 0" range="-360 360"/>
+            <geom name="Human_R_Knee_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Knee"/>
+            <geom name="Human_R_Knee_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_jeans" mesh="Human_R_Knee"/>
+            <site name="Human_R_Knee" pos="-0.1078 -0.6964 0.015" size="0.1" group="1" rgba="1 0 0 0.5"/>
+            <body name="Human_R_Ankle">
+              <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+              <joint name="Human_R_Ankle_z" pos="-0.092 -1.0948 -0.0273" axis="0 0 1" range="-360 360"/>
+              <joint name="Human_R_Ankle_y" pos="-0.092 -1.0948 -0.0273" axis="0 1 0" range="-360 360"/>
+              <joint name="Human_R_Ankle_x" pos="-0.092 -1.0948 -0.0273" axis="1 0 0" range="-360 360"/>
+              <geom name="Human_R_Ankle_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Ankle"/>
+              <geom name="Human_R_Ankle_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_R_Ankle"/>
+              <site name="Human_R_Ankle" pos="-0.092 -1.0948 -0.0273" size="0.1" group="1" rgba="1 0 0 0.5"/>
+              <body name="Human_R_Toe">
+                <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                <joint name="Human_R_Toe_z" pos="-0.1174 -1.143 0.0961" axis="0 0 1" range="-360 360"/>
+                <joint name="Human_R_Toe_y" pos="-0.1174 -1.143 0.0961" axis="0 1 0" range="-360 360"/>
+                <joint name="Human_R_Toe_x" pos="-0.1174 -1.143 0.0961" axis="1 0 0" range="-360 360"/>
+                <geom name="Human_R_Toe_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Toe"/>
+                <geom name="Human_R_Toe_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_R_Toe"/>
+                <site name="Human_R_Toe" pos="-0.1174 -1.143 0.0961" size="0.1" group="1" rgba="1 0 0 0.5"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="Human_Torso">
+          <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+          <joint name="Human_Torso_z" pos="-0.0043 -0.1144 0.0015" axis="0 0 1" range="-360 360"/>
+          <joint name="Human_Torso_y" pos="-0.0043 -0.1144 0.0015" axis="0 1 0" range="-360 360"/>
+          <joint name="Human_Torso_x" pos="-0.0043 -0.1144 0.0015" axis="1 0 0" range="-360 360"/>
+          <geom name="Human_Torso_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Torso"/>
+          <geom name="Human_Torso_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_Torso"/>
+          <site name="Human_Torso" pos="-0.0043 -0.1144 0.0015" size="0.1" group="1" rgba="1 0 0 0.5"/>
+          <body name="Human_Spine">
+            <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+            <joint name="Human_Spine_z" pos="0.0012 0.0208 0.0026" axis="0 0 1" range="-360 360"/>
+            <joint name="Human_Spine_y" pos="0.0012 0.0208 0.0026" axis="0 1 0" range="-360 360"/>
+            <joint name="Human_Spine_x" pos="0.0012 0.0208 0.0026" axis="1 0 0" range="-360 360"/>
+            <geom name="Human_Spine_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Spine"/>
+            <geom name="Human_Spine_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_Spine"/>
+            <site name="Human_Spine" pos="0.0012 0.0208 0.0026" size="0.1" group="1" rgba="1 0 0 0.5"/>
+            <body name="Human_Chest">
+              <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+              <joint name="Human_Chest_z" pos="0.0026 0.0737 0.028" axis="0 0 1" range="-360 360"/>
+              <joint name="Human_Chest_y" pos="0.0026 0.0737 0.028" axis="0 1 0" range="-360 360"/>
+              <joint name="Human_Chest_x" pos="0.0026 0.0737 0.028" axis="1 0 0" range="-360 360"/>
+              <geom name="Human_Chest_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Chest"/>
+              <geom name="Human_Chest_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_Chest"/>
+              <site name="Human_Chest" pos="0.0026 0.0737 0.028" size="0.1" group="1" rgba="1 0 0 0.5"/>
+              <body name="Human_Neck">
+                <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                <joint name="Human_Neck_z" pos="-0.0002 0.2876 -0.0148" axis="0 0 1" range="-360 360"/>
+                <joint name="Human_Neck_y" pos="-0.0002 0.2876 -0.0148" axis="0 1 0" range="-360 360"/>
+                <joint name="Human_Neck_x" pos="-0.0002 0.2876 -0.0148" axis="1 0 0" range="-360 360"/>
+                <geom name="Human_Neck_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Neck"/>
+                <geom name="Human_Neck_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_Neck"/>
+                <site name="Human_Neck" pos="-0.0002 0.2876 -0.0148" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                <body name="Human_Head">
+                  <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                  <joint name="Human_Head_z" pos="0.005 0.3526 0.0365" axis="0 0 1" range="-360 360"/>
+                  <joint name="Human_Head_y" pos="0.005 0.3526 0.0365" axis="0 1 0" range="-360 360"/>
+                  <joint name="Human_Head_x" pos="0.005 0.3526 0.0365" axis="1 0 0" range="-360 360"/>
+                  <geom name="Human_Head_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_Head"/>
+                  <geom name="Human_Head_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_Head"/>
+                  <site name="Human_Head" pos="0.005 0.3526 0.0365" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                </body>
+              </body>
+              <body name="Human_L_Thorax">
+                <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                <joint name="Human_L_Thorax_z" pos="0.0815 0.1955 -0.006" axis="0 0 1" range="-360 360"/>
+                <joint name="Human_L_Thorax_y" pos="0.0815 0.1955 -0.006" axis="0 1 0" range="-360 360"/>
+                <joint name="Human_L_Thorax_x" pos="0.0815 0.1955 -0.006" axis="1 0 0" range="-360 360"/>
+                <geom name="Human_L_Thorax_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Thorax"/>
+                <geom name="Human_L_Thorax_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_L_Thorax"/>
+                <site name="Human_L_Thorax" pos="0.0815 0.1955 -0.006" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                <body name="Human_L_Shoulder">
+                  <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                  <joint name="Human_L_Shoulder_z" pos="0.1724 0.226 -0.0149" axis="0 0 1" range="-360 360"/>
+                  <joint name="Human_L_Shoulder_y" pos="0.1724 0.226 -0.0149" axis="0 1 0" range="-360 360"/>
+                  <joint name="Human_L_Shoulder_x" pos="0.1724 0.226 -0.0149" axis="1 0 0" range="-360 360"/>
+                  <geom name="Human_L_Shoulder_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Shoulder"/>
+                  <geom name="Human_L_Shoulder_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_L_Shoulder"/>
+                  <site name="Human_L_Shoulder" pos="0.1724 0.226 -0.0149" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                  <body name="Human_L_Elbow">
+                    <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                    <joint name="Human_L_Elbow_z" pos="0.432 0.2132 -0.0424" axis="0 0 1" range="-720 720"/>
+                    <joint name="Human_L_Elbow_y" pos="0.432 0.2132 -0.0424" axis="0 1 0" range="-720 720"/>
+                    <joint name="Human_L_Elbow_x" pos="0.432 0.2132 -0.0424" axis="1 0 0" range="-720 720"/>
+                    <geom name="Human_L_Elbow_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Elbow"/>
+                    <geom name="Human_L_Elbow_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_L_Elbow"/>
+                    <site name="Human_L_Elbow" pos="0.432 0.2132 -0.0424" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                    <body name="Human_L_Wrist">
+                      <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                      <joint name="Human_L_Wrist_z" pos="0.6813 0.2222 -0.0435" axis="0 0 1" range="-360 360"/>
+                      <joint name="Human_L_Wrist_y" pos="0.6813 0.2222 -0.0435" axis="0 1 0" range="-360 360"/>
+                      <joint name="Human_L_Wrist_x" pos="0.6813 0.2222 -0.0435" axis="1 0 0" range="-360 360"/>
+                      <geom name="Human_L_Wrist_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Wrist"/>
+                      <geom name="Human_L_Wrist_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_L_Wrist"/>
+                      <site name="Human_L_Wrist" pos="0.6813 0.2222 -0.0435" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                      <body name="Human_L_Hand">
+                        <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                        <joint name="Human_L_Hand_z" pos="0.7653 0.214 -0.0585" axis="0 0 1" range="-360 360"/>
+                        <joint name="Human_L_Hand_y" pos="0.7653 0.214 -0.0585" axis="0 1 0" range="-360 360"/>
+                        <joint name="Human_L_Hand_x" pos="0.7653 0.214 -0.0585" axis="1 0 0" range="-360 360"/>
+                        <geom name="Human_L_Hand_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_L_Hand"/>
+                        <geom name="Human_L_Hand_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_L_Hand"/>
+                        <site name="Human_L_Hand" pos="0.7653 0.214 -0.0585" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="Human_R_Thorax">
+                <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                <joint name="Human_R_Thorax_z" pos="-0.0791 0.1926 -0.0106" axis="0 0 1" range="-360 360"/>
+                <joint name="Human_R_Thorax_y" pos="-0.0791 0.1926 -0.0106" axis="0 1 0" range="-360 360"/>
+                <joint name="Human_R_Thorax_x" pos="-0.0791 0.1926 -0.0106" axis="1 0 0" range="-360 360"/>
+                <geom name="Human_R_Thorax_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Thorax"/>
+                <geom name="Human_R_Thorax_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_R_Thorax"/>
+                <site name="Human_R_Thorax" pos="-0.0791 0.1926 -0.0106" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                <body name="Human_R_Shoulder">
+                  <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                  <joint name="Human_R_Shoulder_z" pos="-0.1752 0.2251 -0.0197" axis="0 0 1" range="-360 360"/>
+                  <joint name="Human_R_Shoulder_y" pos="-0.1752 0.2251 -0.0197" axis="0 1 0" range="-360 360"/>
+                  <joint name="Human_R_Shoulder_x" pos="-0.1752 0.2251 -0.0197" axis="1 0 0" range="-360 360"/>
+                  <geom name="Human_R_Shoulder_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Shoulder"/>
+                  <geom name="Human_R_Shoulder_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_red-shirt" mesh="Human_R_Shoulder"/>
+                  <site name="Human_R_Shoulder" pos="-0.1752 0.2251 -0.0197" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                  <body name="Human_R_Elbow">
+                    <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                    <joint name="Human_R_Elbow_z" pos="-0.4289 0.2118 -0.0411" axis="0 0 1" range="-720 720"/>
+                    <joint name="Human_R_Elbow_y" pos="-0.4289 0.2118 -0.0411" axis="0 1 0" range="-720 720"/>
+                    <joint name="Human_R_Elbow_x" pos="-0.4289 0.2118 -0.0411" axis="1 0 0" range="-720 720"/>
+                    <geom name="Human_R_Elbow_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Elbow"/>
+                    <geom name="Human_R_Elbow_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_R_Elbow"/>
+                    <site name="Human_R_Elbow" pos="-0.4289 0.2118 -0.0411" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                    <body name="Human_R_Wrist">
+                      <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                      <joint name="Human_R_Wrist_z" pos="-0.6842 0.2196 -0.0467" axis="0 0 1" range="-360 360"/>
+                      <joint name="Human_R_Wrist_y" pos="-0.6842 0.2196 -0.0467" axis="0 1 0" range="-360 360"/>
+                      <joint name="Human_R_Wrist_x" pos="-0.6842 0.2196 -0.0467" axis="1 0 0" range="-360 360"/>
+                      <geom name="Human_R_Wrist_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Wrist"/>
+                      <geom name="Human_R_Wrist_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_R_Wrist"/>
+                      <site name="Human_R_Wrist" pos="-0.6842 0.2196 -0.0467" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                      <body name="Human_R_Hand">
+                        <inertial pos="0 0 0" mass="1" diaginertia="1 1 1"/>
+                        <joint name="Human_R_Hand_z" pos="-0.7688 0.2134 -0.057" axis="0 0 1" range="-360 360"/>
+                        <joint name="Human_R_Hand_y" pos="-0.7688 0.2134 -0.057" axis="0 1 0" range="-360 360"/>
+                        <joint name="Human_R_Hand_x" pos="-0.7688 0.2134 -0.057" axis="1 0 0" range="-360 360"/>
+                        <geom name="Human_R_Hand_collision" type="mesh" contype="0" rgba="0.5 0 0 1" mesh="Human_R_Hand"/>
+                        <geom name="Human_R_Hand_collision_visual" type="mesh" contype="0" conaffinity="0" group="1" mass="0" material="Human_skin" mesh="Human_R_Hand"/>
+                        <site name="Human_R_Hand" pos="-0.7688 0.2134 -0.057" size="0.1" group="1" rgba="1 0 0 0.5"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="board_main">
+      <joint name="board_joint0" type="free"/>
+      <geom name="board_g0" size="0.5 0.2 0.015" type="box" rgba="0.5 0 0 1"/>
+      <geom name="board_g0_vis" size="0.5 0.2 0.015" type="box" contype="0" conaffinity="0" group="1" mass="0" rgba="0.6 0.6 0 1"/>
+      <site name="board_default_site" pos="0 0 0" size="0.002" rgba="1 0 0 1"/>
+    </body>
+    <body name="hammer_root">
+      <joint name="hammer_joint0" type="free"/>
+      <geom name="hammer_handle" size="0.0177441 0.0177441 0.103639" type="box" friction="4.08977 0.005 0.0001" density="190.415" rgba="0.5 0 0 1"/>
+      <geom name="hammer_handle_vis" size="0.0177441 0.0177441 0.103639" type="box" contype="0" conaffinity="0" group="1" mass="0" material="hammer_wood_mat"/>
+      <geom name="hammer_head" size="0.0384951 0.0192475 0.0192475" pos="0 0 0.122887" type="box" density="380.829" rgba="0.5 0 0 1"/>
+      <geom name="hammer_head_vis" size="0.0384951 0.0192475 0.0192475" pos="0 0 0.122887" type="box" contype="0" conaffinity="0" group="1" mass="0" material="hammer_metal_mat"/>
+      <geom name="hammer_neck" size="0.015398 0.00384951" pos="0.0423446 0 0.122887" quat="0.707107 0 0.707107 0" type="cylinder" density="380.829" rgba="0.5 0 0 1"/>
+      <geom name="hammer_neck_vis" size="0.015398 0.00384951" pos="0.0423446 0 0.122887" quat="0.707107 0 0.707107 0" type="cylinder" contype="0" conaffinity="0" group="1" mass="0" material="hammer_metal_mat"/>
+      <geom name="hammer_face" size="0.0192475 0.00769902" pos="0.0538931 0 0.122887" quat="0.707107 0 0.707107 0" type="cylinder" density="380.829" rgba="0.5 0 0 1"/>
+      <geom name="hammer_face_vis" size="0.0192475 0.00769902" pos="0.0538931 0 0.122887" quat="0.707107 0 0.707107 0" type="cylinder" contype="0" conaffinity="0" group="1" mass="0" material="hammer_metal_mat"/>
+      <geom name="hammer_claw" size="0.0136119 0.0182852 0.0136119" pos="-0.0384951 0 0.122887" quat="0.92388 0 0.382683 0" type="box" density="380.829" rgba="0.5 0 0 1"/>
+      <geom name="hammer_claw_vis" size="0.0136119 0.0182852 0.0136119" pos="-0.0384951 0 0.122887" quat="0.92388 0 0.382683 0" type="box" contype="0" conaffinity="0" group="1" mass="0" material="hammer_metal_mat"/>
+      <site name="hammer_default_site" pos="0 0 0" size="0.002" rgba="1 0 0 0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="robot0_torq_j1" joint="robot0_joint1" ctrlrange="-75 75"/>
+    <general name="robot0_torq_j2" joint="robot0_joint2" ctrlrange="-75 75"/>
+    <general name="robot0_torq_j3" joint="robot0_joint3" ctrlrange="-75 75"/>
+    <general name="robot0_torq_j4" joint="robot0_joint4" ctrlrange="-75 75"/>
+    <general name="robot0_torq_j5" joint="robot0_joint5" ctrlrange="-40 40"/>
+    <general name="robot0_torq_j6" joint="robot0_joint6" ctrlrange="-40 40"/>
+    <general name="gripper0_gripper_r_finger_joint" joint="gripper0_r_finger_joint" ctrlrange="-0.0115 0.020833" forcerange="-20 20" biastype="affine" gainprm="1000 0 0 0 0 0 0 0 0 0" biasprm="0 -1000 0 0 0 0 0 0 0 0"/>
+    <general name="gripper0_gripper_l_finger_joint" joint="gripper0_l_finger_joint" ctrlrange="-0.020833 0.0115" forcerange="-20 20" biastype="affine" gainprm="1000 0 0 0 0 0 0 0 0 0" biasprm="0 -1000 0 0 0 0 0 0 0 0"/>
+  </actuator>
+  <sensor>
+    <force site="gripper0_ft_frame" name="gripper0_force_ee"/>
+    <torque site="gripper0_ft_frame" name="gripper0_torque_ee"/>
+  </sensor>
+</mujoco>

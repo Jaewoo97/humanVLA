@@ -1,0 +1,36 @@
+name: hrgym
+channels:
+  - conda-forge
+dependencies:
+  # ---- Core interpreter & toolchain ----
+  - python=3.10
+  - pip=24.0
+  - setuptools>=68
+  - wheel>=0.41
+
+  # ---- System libs helpful ----
+  - ffmpeg=7.1.1
+  - "cmake<3.30"
+  - numpy=1.26.4
+
+  - pip:
+      # ===== HRG 최신 경로 (robosuite 1.4.x) =====
+      - gymnasium==0.29.1
+      - mujoco==2.3.7
+      - robosuite==1.4.0
+
+      # 런타임 보조
+      - glfw==1.12.0
+      - cython==0.29.37
+      - cffi==1.17.1
+      - h5py==3.7.0
+      - imageio==2.35.1
+      - opencv-python==4.5.5.64      # GUI 필요시, 서버면 headless로 교체 가능
+
+      # (필요시) 바인딩
+      - eigenpy==3.5.1
+      - hpp-fcl==2.3.7  # 2.4.4
+
+      # Hydra/런처
+      - hydra-core==1.3.2
+      # - hydra-ray-launcher==1.2.0

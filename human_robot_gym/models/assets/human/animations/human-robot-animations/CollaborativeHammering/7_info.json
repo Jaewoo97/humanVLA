@@ -1,0 +1,28 @@
+{
+    "position_offset": [
+        -0.4,
+        1.0,
+        -0.5
+    ],
+    "scale": 1.0,
+    "orientation_quat": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+    ],
+    "keyframes": [
+        500,
+        720
+    ],
+    "loop_amplitudes": [
+        100,
+        0.6
+    ],
+    "loop_speeds": [
+        1,
+        2.6
+    ],
+    "loop_amplitude_std_factor": 1.1,
+    "loop_speed_std_factor": 1.1
+}
